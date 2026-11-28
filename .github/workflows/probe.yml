@@ -18,7 +18,7 @@ jobs:
           curl -sL -m 40 -A "$UA" -o probe/bip.html -w '%{http_code} %{size_download}\n' 'https://www.facebook.com/p/B%C3%A6rum-Idrettspark-100038804157127/' > probe/bip.status 2>&1 || true
           head -c 4000 probe/ullern.html > probe/ullern.head.html
           grep -o 'publikumstider[^<"]\{0,80\}' -i probe/bip.html | head -5 > probe/bip.grep || true
-          rm probe/ullern.html probe/bip.html
+          rm probe/bip.html
       - name: Commit
         run: |
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
