@@ -123,7 +123,7 @@ const LAB={publikum:'Publikum',usikker:'Usikkert – sjekk kalender',prep:'Prepa
 const BANER=[
  {id:'bip',name:'BIP kunstis',loc:'Bærum idrettspark, Rud',
   src:[['Bærum idrettspark på Facebook','https://www.facebook.com/p/B%C3%A6rum-Idrettspark-100038804157127/']],
-  note:'BIPs siste publikumstider på Facebook er fortsatt «BIP Kunstis publikumstider uke 48» (lagt ut 24. nov., sjekket 3. des.). Tidene ble derfor ikke oppdatert: ingen tider for uke 49 er funnet, så ingen BIP-tider er lagt inn for 3.–9. des. BIP oppgir bare publikumstidene.',
+  note:'Sjekket 4. des.: siste publikumstider på Facebook er fortsatt «BIP Kunstis publikumstider uke 48». Ingen tider for uke 49 er funnet, så ingen BIP-tider er lagt inn for 4.–10. des. BIP meldte 3. des. at kunstisen var stengt den dagen. BIP oppgir bare publikumstidene.',
   def:``},
  {id:'stabaek',name:'Stabæk – Stabekkbanen (Plassen)',loc:'Ringstabekk',
   src:[['Stabæk IF – skøyteskole','https://www.stabaekif.no/sk%C3%B8yteskole'],['EasyPlay-kalender','https://www.easyplay.no/clubs/StabaekIF?stadiums=Bandy_Plassen']],
@@ -442,14 +442,8 @@ fre 22:15-23:00 stengt
 4.12 22:15-23:00 stengt`},
  {id:'ullern',name:'Ullern kunstis',loc:'Ullern idrettspark, Myntfunnveien 3',
   src:[['Ullern Bandy kalender','https://bandy.ullern.no/profile/calendar?uid=1102829918']],
-  note:'Fra Ullern Bandys kalender, lest 3. des. Gjelder 3.–9. des. Torsdag 3. des. publikum 10:30–14:30, fredag 4. des. 10:30–16:00, lørdag 5. des. 10:00–14:00 (stengt fra 17), søndag 6. des. 10:00–14:00 (herrekamp 15–17), mandag 7. des. og onsdag 9. des. 10:30–14:00. Tirsdag 8. des. er banen stengt for isvård til kl. 15, ingen publikumstid.',
-  def:`3.12 09:00-10:30 prep
-3.12 10:30-14:30 publikum
-3.12 14:30-15:00 prep
-3.12 15:00-16:30 org
-3.12 16:30-17:30 prep
-3.12 17:30-22:00 org
-4.12 09:00-10:30 prep
+  note:'Fra Ullern Bandys kalender, lest 4. des. Gjelder 4.–10. des. Fredag 4. des. publikum 10:30–16:00, lørdag 5. des. 10:00–14:00 (stengt fra 17), søndag 6. des. 10:00–14:00 (herrekamp 15–17), mandag 7., onsdag 9. og torsdag 10. des. 10:30–14:00. Tirsdag 8. des. er banen stengt for isvård til kl. 15, ingen publikumstid.',
+  def:`4.12 09:00-10:30 prep
 4.12 10:30-16:00 publikum
 4.12 16:00-17:00 prep
 4.12 17:00-18:30 org
@@ -475,7 +469,12 @@ fre 22:15-23:00 stengt
 9.12 14:00-14:30 prep
 9.12 14:30-16:00 org
 9.12 16:00-17:00 prep
-9.12 17:30-22:00 org`}
+9.12 17:30-22:00 org
+10.12 10:30-14:00 publikum
+10.12 14:30-15:00 prep
+10.12 15:00-16:30 org
+10.12 16:30-17:00 prep
+10.12 17:30-22:00 org`}
  ,{id:'hovik',name:'Høvik – Høvikbanen',loc:'Høvik idrettspark, Glassverkveien 116',
   src:[['Høvik IF kalender (EasyPlay)','https://www.easyplay.no/clubs/Hovikif/view-only?stadium=H%C3%B8vik_kunstis&stadiums=H%C3%B8vik_kunstis&view=list'],['Høvik IF','https://www.hovikif.no/']],
   note:'Høvik IF har lagt ut tider i EasyPlay fra 1. des. (ingen tider 21.–30. nov.). 1.–3. des. er det bare organisert bandy kl. 17–22, ingen publikumstid. Fredag 4. des. kl. 17–18 står «Åpen trening» (usikkert om den er åpen for publikum). Publikum er satt opp lørdag 5. des. kl. 11–20 og søndag 6. des. kl. 11–19 (utenfor perioden som vises nå).',
@@ -515,7 +514,7 @@ const isGood=x=>isPub(x)||x.type==='skole';
 let jsDay=(new Date().getDay()+6)%7;
 let sel=jsDay,wk=0;
 // Ukedagslinjene i appen gjelder disse datoene (oppdateres hver mandag). Linjer som starter med dato (f.eks. «26.11 10:00-13:00 publikum») gjelder bare den datoen.
-const DATA_FROM='2026-12-03',DATA_TO='2026-12-09';
+const DATA_FROM='2026-12-04',DATA_TO='2026-12-10';
 const dateFor=i=>{const dt=new Date();dt.setHours(12,0,0,0);dt.setDate(dt.getDate()+((i-jsDay+7)%7)+wk*7);return dt};
 const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
 const dkey=dt=>dt.getDate()+'.'+(dt.getMonth()+1);
@@ -564,7 +563,7 @@ function freeBar(S,E){
 }
 
 // Når tidene sist ble hentet. MAC_OPPDATERT (BIP og Ullern) settes av Mac mini-oppgaven sammen med DATA_FROM.
-const MAC_OPPDATERT='2026-12-03T07:18:42+01:00';
+const MAC_OPPDATERT='2026-12-04T07:20:00+01:00';
 let EP_OPPDATERT=null;
 const nbTid=x=>{const d=new Date(x);return isNaN(d)?'':d.toLocaleString('nb-NO',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' kl.')};
 const upd=()=>'Sist oppdatert: Stabæk, Øhil og Høvik '+(EP_OPPDATERT?nbTid(EP_OPPDATERT):'ikke hentet (reservetider)')+' · BIP og Ullern '+nbTid(MAC_OPPDATERT)+'.';
