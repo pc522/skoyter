@@ -96,6 +96,7 @@ h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;m
 .cat-h h3::before{content:"";width:12px;height:24px;border-radius:4px;background:var(--cc)}
 .pips{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute);font-weight:700}
 .pips i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}.pips i.on{background:var(--cc)}
+.veg.on{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--card))}
 .note{background:color-mix(in srgb,var(--yel) 22%,var(--card));border:2px solid color-mix(in srgb,var(--yel) 70%,var(--line));border-radius:14px;padding:12px;font-size:14px;line-height:1.45}
 /* Overlay og ark */
 #overlay:empty{display:none}
@@ -194,30 +195,30 @@ const CATS={
   triks:{n:'Triks',c:'var(--c-triks)'}
 };
 const EX=[
- {id:'k1',cat:'kontroll',n:'Innside–innside',kind:'reps',t:60,xp:15,d:1,steps:['Stå med ballen foran deg.','Rull den mellom føttene med innsiden, rolig og jevnt.','Løft blikket litt for hver tiende touch.'],tip:'Små touch. Ballen skal nesten ikke forlate føttene.'},
- {id:'k2',cat:'kontroll',n:'Sålerull',kind:'timer',t:60,xp:15,d:1,steps:['Sett fotsålen oppå ballen.','Rull den frem, bak og til siden.','Bytt fot hvert 15. sekund.'],tip:'Hold ballen tett. Tåa peker litt ned.'},
- {id:'k3',cat:'kontroll',n:'Jonglering',kind:'reps',t:30,xp:25,d:2,steps:['Slå ballen opp med fot eller lår.','Tell alle touch totalt, ikke bare i én serie.','Mist du ballen, ta den opp og fortsett.'],tip:'Bruk myk ball eller sammenrullede sokker.'},
- {id:'k4',cat:'kontroll',n:'Demp og stopp',kind:'reps',t:20,xp:20,d:2,steps:['Kast ballen lett opp foran deg.','Demp den død med lår, bryst eller fot.','Teller bare når ballen stopper under kontroll.'],tip:'Trekk kroppsdelen litt bakover i det ballen treffer.'},
- {id:'d1',cat:'dribling',n:'Slalom mellom skoene',kind:'reps',t:6,xp:20,d:1,steps:['Sett 5 sko eller puter på rad, en armlengde mellom.','Dribl gjennom og tilbake. Det er 1 runde.','Bruk begge føtter.'],tip:'Ballen tett, hodet oppe.'},
- {id:'d2',cat:'dribling',n:'Pendel',kind:'timer',t:45,xp:20,d:2,steps:['Slå ballen raskt mellom innsiden av høyre og venstre fot.','Hold føttene litt under deg.','Øk farten bare når det er rent.'],tip:'Små, raske touch slår store, slappe.'},
- {id:'d3',cat:'dribling',n:'Trekk-tilbake',kind:'reps',t:30,xp:15,d:1,steps:['Sett sålen på ballen og trekk den bakover.','Vend på ballen med innsiden og ta den med deg ut.','Bytt fot hver andre gang.'],tip:'Vend skuldrene med, ikke bare foten.'},
- {id:'d4',cat:'dribling',n:'Cruyff-vending',kind:'reps',t:20,xp:25,d:2,steps:['Lat som du skal sende ballen fremover.','Dra den bak standfoten med innsiden.','Snu og ta den med deg i motsatt retning.'],tip:'Selg finten med kroppen først.'},
- {id:'d5',cat:'dribling',n:'Tåtapp',kind:'timer',t:45,xp:15,d:1,steps:['Stå foran ballen.','Tapp toppen av ballen vekselvis med høyre og venstre tå.','Hopp lett på støttefoten.'],tip:'Rask rytme. Ballen skal ligge helt stille.'},
- {id:'p1',cat:'pasning',n:'Veggpasning',kind:'reps',t:40,xp:20,d:1,steps:['Stå to meter fra en vegg uten bilder og vinduer.','Spill ballen mot veggen med innsiden.','Demp og spill igjen.'],tip:'Bruk myk ball eller sokkeball, så ingenting knuses.'},
- {id:'p2',cat:'pasning',n:'Veggpasning, svak fot',kind:'reps',t:30,xp:25,d:2,steps:['Samme som veggpasning, men bare med den svake foten.','Spill rett og rolig.','Ikke bytt fot før du er ferdig.'],tip:'Svak fot blir sterk fot. Det er her du tjener mest.'},
- {id:'p3',cat:'pasning',n:'Ett-touch mot vegg',kind:'reps',t:20,xp:30,d:3,steps:['Spill mot veggen og send tilbake uten å stoppe ballen først.','Velg fot etter hvordan ballen kommer.','Tell bare rene ett-touch.'],tip:'Gjør deg klar før ballen kommer, ikke etterpå.'},
- {id:'p4',cat:'pasning',n:'Skuddteknikk uten ball',kind:'reps',t:20,xp:15,d:1,steps:['Planter støttefoten ved siden av en tenkt ball.','Lås ankelen og svinger gjennom med vristen.','Landing på skuddfoten, armene balanserer.'],tip:'Treffpunktet er vristen, ikke tåa.'},
- {id:'p5',cat:'pasning',n:'Treff målet',kind:'reps',t:10,xp:20,d:2,steps:['Lag mål av to puter, en meter bredt.','Pass langs gulvet fra tre meter.','Tell bare treff.'],tip:'Sikt med blikket, treff med innsiden.'},
- {id:'f1',cat:'form',n:'Enbensstående',kind:'timer',t:60,xp:15,d:1,steps:['Stå på ett ben i 30 sekunder.','Bytt ben når halvparten av tiden er gått.','Prøv med lukkede øyne når det blir lett.'],tip:'Bøy kneet litt. Det gir bedre balanse og beskytter leddet.'},
- {id:'f2',cat:'form',n:'Knebøy',kind:'reps',t:20,xp:15,d:1,steps:['Føttene i skulderbredde.','Sitt ned som på en stol, ryggen rett.','Press opp gjennom hælene.'],tip:'Knærne følger tårne, de faller ikke innover.'},
- {id:'f3',cat:'form',n:'Utfall',kind:'reps',t:20,xp:20,d:2,steps:['Ta et stort steg frem og senk bakkneet mot gulvet.','Press opp og bytt ben.','20 totalt, altså 10 per ben.'],tip:'Overkroppen rett, blikket frem.'},
- {id:'f4',cat:'form',n:'Planke',kind:'timer',t:40,xp:20,d:2,steps:['Albuene under skuldrene, kroppen rett som en planke.','Stram magen.','Pust rolig hele tiden.'],tip:'Hoftene på linje med skuldrene og hælene.'},
- {id:'f5',cat:'form',n:'Raske føtter',kind:'timer',t:30,xp:20,d:2,steps:['Løp på stedet på tærne.','Korte, raske steg, så fort du klarer.','Armene jobber som under sprint.'],tip:'Rask kontakt med gulvet. Tenk glovarmt.'},
- {id:'f6',cat:'form',n:'Tåhev',kind:'reps',t:30,xp:15,d:1,steps:['Stå på tærne og senk deg sakte ned.','Hold deg i en dørkarm om du trenger det.','Bruk 2 sekunder opp og 2 ned.'],tip:'Sterke legger gir fart og færre skader.'},
- {id:'f7',cat:'form',n:'Hopp og land',kind:'reps',t:15,xp:25,d:2,steps:['Hopp rett opp.','Land mykt på begge ben med bøyde knær.','Stå helt stille i 2 sekunder før neste hopp.'],tip:'Myk landing er skadeforebygging.'},
- {id:'t1',cat:'triks',n:'Lær: Elastico',kind:'reps',t:25,xp:30,d:3,steps:['Dytt ballen utover med yttersiden av foten.','Snu foten rundt og dra ballen tilbake med innsiden.','Gå sakte først. Fart kommer senere.'],tip:'Her er det antall forsøk som teller, ikke at den sitter.'},
- {id:'t2',cat:'triks',n:'Ballrulle over foten',kind:'reps',t:30,xp:20,d:2,steps:['Sett sålen på ballen.','Rull den utover og ta den med innsiden av samme fot.','Bytt fot halvveis.'],tip:'Bruk ankelen, ikke hele benet.'},
- {id:'t3',cat:'triks',n:'Saksefinte',kind:'reps',t:30,xp:25,d:2,steps:['Sving foten rundt ballen uten å røre den.','Dra den med motsatt fot i ny retning.','Ha fart i ballen etter finten.'],tip:'Vipp skuldrene dit du later som du skal.'}
+ {id:'k1',cat:'kontroll',n:'Innside–innside',kind:'reps',t:100,xp:20,d:1,steps:['Stå med ballen foran deg.','Rull den mellom føttene med innsiden, rolig og jevnt.','Løft blikket litt for hver tiende touch.'],tip:'Små touch. Ballen skal nesten ikke forlate føttene.'},
+ {id:'k2',cat:'kontroll',n:'Sålerull',kind:'timer',t:90,xp:20,d:1,steps:['Sett fotsålen oppå ballen.','Rull den frem, bak og til siden.','Bytt fot hvert 15. sekund.'],tip:'Hold ballen tett. Tåa peker litt ned.'},
+ {id:'k3',cat:'kontroll',n:'Jonglering',kind:'reps',t:50,xp:35,d:2,steps:['Slå ballen opp med fot eller lår.','Tell alle touch totalt, ikke bare i én serie.','Mist du ballen, ta den opp og fortsett.'],tip:'Bruk myk ball eller sammenrullede sokker.'},
+ {id:'k4',cat:'kontroll',n:'Demp og stopp',kind:'reps',t:30,xp:30,d:2,steps:['Kast ballen lett opp foran deg.','Demp den død med lår, bryst eller fot.','Teller bare når ballen stopper under kontroll.'],tip:'Trekk kroppsdelen litt bakover i det ballen treffer.'},
+ {id:'d1',cat:'dribling',n:'Slalom mellom skoene',kind:'reps',t:10,xp:30,d:1,steps:['Sett 5 sko eller puter på rad, en armlengde mellom.','Dribl gjennom og tilbake. Det er 1 runde.','Bruk begge føtter.'],tip:'Ballen tett, hodet oppe.'},
+ {id:'d2',cat:'dribling',n:'Pendel',kind:'timer',t:75,xp:30,d:2,steps:['Slå ballen raskt mellom innsiden av høyre og venstre fot.','Hold føttene litt under deg.','Øk farten bare når det er rent.'],tip:'Små, raske touch slår store, slappe.'},
+ {id:'d3',cat:'dribling',n:'Trekk-tilbake',kind:'reps',t:50,xp:20,d:1,steps:['Sett sålen på ballen og trekk den bakover.','Vend på ballen med innsiden og ta den med deg ut.','Bytt fot hver andre gang.'],tip:'Vend skuldrene med, ikke bare foten.'},
+ {id:'d4',cat:'dribling',n:'Cruyff-vending',kind:'reps',t:35,xp:35,d:2,steps:['Lat som du skal sende ballen fremover.','Dra den bak standfoten med innsiden.','Snu og ta den med deg i motsatt retning.'],tip:'Selg finten med kroppen først.'},
+ {id:'d5',cat:'dribling',n:'Tåtapp',kind:'timer',t:75,xp:20,d:1,steps:['Stå foran ballen.','Tapp toppen av ballen vekselvis med høyre og venstre tå.','Hopp lett på støttefoten.'],tip:'Rask rytme. Ballen skal ligge helt stille.'},
+ {id:'p1',cat:'pasning',n:'Veggpasning',kind:'reps',t:70,xp:30,d:1,steps:['Stå to meter fra en vegg uten bilder og vinduer.','Spill ballen mot veggen med innsiden.','Demp og spill igjen.'],tip:'Bruk myk ball eller sokkeball, så ingenting knuses.'},
+ {id:'p2',cat:'pasning',n:'Veggpasning, svak fot',kind:'reps',t:50,xp:35,d:2,steps:['Samme som veggpasning, men bare med den svake foten.','Spill rett og rolig.','Ikke bytt fot før du er ferdig.'],tip:'Svak fot blir sterk fot. Det er her du tjener mest.'},
+ {id:'p3',cat:'pasning',n:'Ett-touch mot vegg',kind:'reps',t:35,xp:40,d:3,steps:['Spill mot veggen og send tilbake uten å stoppe ballen først.','Velg fot etter hvordan ballen kommer.','Tell bare rene ett-touch.'],tip:'Gjør deg klar før ballen kommer, ikke etterpå.'},
+ {id:'p4',cat:'pasning',n:'Skuddteknikk uten ball',kind:'reps',t:35,xp:20,d:1,steps:['Planter støttefoten ved siden av en tenkt ball.','Lås ankelen og svinger gjennom med vristen.','Landing på skuddfoten, armene balanserer.'],tip:'Treffpunktet er vristen, ikke tåa.'},
+ {id:'p5',cat:'pasning',n:'Treff målet',kind:'reps',t:20,xp:30,d:2,steps:['Lag mål av to puter, en meter bredt.','Pass langs gulvet fra tre meter.','Tell bare treff.'],tip:'Sikt med blikket, treff med innsiden.'},
+ {id:'f1',cat:'form',n:'Enbensstående',kind:'timer',t:90,xp:20,d:1,steps:['Stå på ett ben i 45 sekunder.','Bytt ben når halvparten av tiden er gått.','Prøv med lukkede øyne når det blir lett.'],tip:'Bøy kneet litt. Det gir bedre balanse og beskytter leddet.'},
+ {id:'f2',cat:'form',n:'Knebøy',kind:'reps',t:30,xp:20,d:1,steps:['Føttene i skulderbredde.','Sitt ned som på en stol, ryggen rett.','Press opp gjennom hælene.'],tip:'Knærne følger tårne, de faller ikke innover.'},
+ {id:'f3',cat:'form',n:'Utfall',kind:'reps',t:30,xp:30,d:2,steps:['Ta et stort steg frem og senk bakkneet mot gulvet.','Press opp og bytt ben.','30 totalt, altså 15 per ben.'],tip:'Overkroppen rett, blikket frem.'},
+ {id:'f4',cat:'form',n:'Planke',kind:'timer',t:60,xp:30,d:2,steps:['Albuene under skuldrene, kroppen rett som en planke.','Stram magen.','Pust rolig hele tiden.'],tip:'Hoftene på linje med skuldrene og hælene.'},
+ {id:'f5',cat:'form',n:'Raske føtter',kind:'timer',t:45,xp:30,d:2,steps:['Løp på stedet på tærne.','Korte, raske steg, så fort du klarer.','Armene jobber som under sprint.'],tip:'Rask kontakt med gulvet. Tenk glovarmt.'},
+ {id:'f6',cat:'form',n:'Tåhev',kind:'reps',t:50,xp:20,d:1,steps:['Stå på tærne og senk deg sakte ned.','Hold deg i en dørkarm om du trenger det.','Bruk 2 sekunder opp og 2 ned.'],tip:'Sterke legger gir fart og færre skader.'},
+ {id:'f7',cat:'form',n:'Hopp og land',kind:'reps',t:25,xp:35,d:2,steps:['Hopp rett opp.','Land mykt på begge ben med bøyde knær.','Stå helt stille i 2 sekunder før neste hopp.'],tip:'Myk landing er skadeforebygging.'},
+ {id:'t1',cat:'triks',n:'Lær: Elastico',kind:'reps',t:40,xp:45,d:3,steps:['Dytt ballen utover med yttersiden av foten.','Snu foten rundt og dra ballen tilbake med innsiden.','Gå sakte først. Fart kommer senere.'],tip:'Her er det antall forsøk som teller, ikke at den sitter.'},
+ {id:'t2',cat:'triks',n:'Ballrulle over foten',kind:'reps',t:50,xp:30,d:2,steps:['Sett sålen på ballen.','Rull den utover og ta den med innsiden av samme fot.','Bytt fot halvveis.'],tip:'Bruk ankelen, ikke hele benet.'},
+ {id:'t3',cat:'triks',n:'Saksefinte',kind:'reps',t:50,xp:35,d:2,steps:['Sving foten rundt ballen uten å røre den.','Dra den med motsatt fot i ny retning.','Ha fart i ballen etter finten.'],tip:'Vipp skuldrene dit du later som du skal.'}
 ];
 const QZ=[
  {q:'Hvor mange spillere har et lag på banen samtidig?',o:['9','10','11'],a:2,e:'Elleve spillere per lag, én av dem er keeper.'},
@@ -275,6 +276,8 @@ const ACH=[
  {id:'hard',n:'Vanskelig er gøy',d:'Fullfør 5 tunge øvelser.',p:s=>[s.tot.hard,5]},
  {id:'quiz10',n:'Fotball-IQ',d:'10 riktige quizsvar.',p:s=>[s.tot.quiz,10]},
  {id:'quiz50',n:'Taktikkprofessor',d:'50 riktige quizsvar.',p:s=>[s.tot.quiz,50]},
+ {id:'veg7',n:'Vitamin-vinner',d:'Spis frukt eller grønt 7 dager.',p:s=>[s.tot.veg||0,7]},
+ {id:'veg21',n:'Grønn maskin',d:'Spis frukt eller grønt 21 dager.',p:s=>[s.tot.veg||0,21]},
  {id:'min60',n:'En hel time',d:'60 minutter trening totalt.',p:s=>[s.tot.min,60]},
  {id:'week',n:'Ukens vinner',d:'Vinn en ukekamp.',p:s=>[s.trophies,1]},
  {id:'shop',n:'Første kjøp',d:'Kjøp noe i butikken.',p:s=>[s.tot.shop,1]}
@@ -299,6 +302,13 @@ function touchStreak(){const t=today();if(S.last===t)return null;const g=S.last?
   if(g===1)S.streak++;else if(g===2&&S.freeze>0){S.freeze--;S.streak++;used=true}else S.streak=1;
   S.last=t;S.best=Math.max(S.best,S.streak);return{used}}
 const logOf=k=>S.log[k]||(S.log[k]={ex:{},quiz:null});
+function gainDay(xp,coins){const L=logOf(today());let gx=xp,gc=coins;
+  if(!L.veg){gx=Math.floor(xp/2);gc=Math.floor(coins/2);const p=L.pend||(L.pend={x:0,c:0});p.x+=xp-gx;p.c+=coins-gc}
+  const up=gain(gx,gc);return{up,gx,gc,held:xp-gx}}
+function eatVeg(){const L=logOf(today());if(L.veg)return;L.veg=true;S.tot.veg=(S.tot.veg||0)+1;
+  const p=L.pend||{x:0,c:0};L.pend={x:0,c:0};const up=gain(p.x+5,p.c+2);const a=checkAch();
+  sound('win');burst(S.eq.fx);toast(p.x?`Full score! +${p.x+5} XP`:'Full score! +5 XP');
+  if(up)setTimeout(()=>levelToast(up),2600);a.forEach((x,i)=>setTimeout(()=>toast('Nytt merke: '+x.n),2600+i*2500));render()}
 const dayActive=k=>{const L=S.log[k];return !!L&&(Object.keys(L.ex).length>0||!!(L.quiz&&L.quiz.done))};
 function getTrio(k){
   const r=rng(k+'trio'),pick=a=>a[Math.floor(r()*a.length)];
@@ -358,7 +368,7 @@ function renderHero(){
   <button class="gear" data-a="settings" aria-label="Innstillinger">${ico('gear',24)}</button></div>
   <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Fremdrift til neste nivå"><div style="width:${pct}%"></div></div>
   <div class="xpmeta"><span>${S.xp-a} / ${b-a} XP</span><span>${b-S.xp} XP til nivå ${lv+1}</span></div>
-  <div class="chips"><div class="chip">${flame(24)}${streakNow()}<small>dager på rad</small></div><div class="chip">${coin(22)}${S.coins}</div>${S.freeze?`<div class="chip" title="Streakbeskyttelse"><small>Beskyttelse ×${S.freeze}</small></div>`:''}</div></div>`;
+  <div class="chips"><div class="chip">${flame(24)}${streakNow()}<small>dager på rad</small></div><div class="chip">${coin(22)}${S.coins}</div><div class="chip" title="Frukt eller grønt gir full score"><small style="font-size:14px;font-weight:700;opacity:1">${(S.log[today()]||{}).veg?'Full score':'Halv score'}</small></div>${S.freeze?`<div class="chip" title="Streakbeskyttelse"><small>Beskyttelse ×${S.freeze}</small></div>`:''}</div></div>`;
 }
 function exCard(e){
   const n=(S.log[today()]||{ex:{}}).ex[e.id]||0;
@@ -384,7 +394,12 @@ function matchCard(){
 function viewHjem(){
   const t=today(),trio=getTrio(t),L=S.log[t]||{ex:{}},done=trio.filter(id=>L.ex[id]).length;
   const qi=getQuiz(t),ql=L.quiz;
+  const veg=!!L.veg,pd=L.pend||{x:0,c:0};
+  const vegCard=`<section class="card veg ${veg?'on':''}"><div class="sec-h"><h2>Frukt og grønt</h2><span>${veg?'Full score':'Halv score'}</span></div>
+  <p class="lead">${veg?'Bra! Du har full score resten av dagen og fikk +5 XP.':`Spis frukt eller grønt minst én gang hver dag. Uten det får du bare halv score på XP og mynter.${pd.x?` Venter på deg: ${pd.x} XP og ${pd.c} mynter.`:''}`}</p>
+  ${veg?'':`<button class="btn block" style="margin-top:12px" data-a="veg">Jeg har spist frukt eller grønt</button>`}</section>`;
   return `<div class="note">Bare én øvelse eller quiz holder streaken i live. Resten er bonus.</div>
+  ${vegCard}
   <section aria-labelledby="th"><div class="sec-h"><h2 id="th">Dagens trio</h2><span>${done} av 3</span></div>
   <p class="lead">Fullfør alle tre: +30 XP og 20 mynter ekstra.</p>
   <div class="list" style="margin-top:12px">${trio.map(id=>exCard(EX.find(e=>e.id===id))).join('')}</div></section>
@@ -404,12 +419,12 @@ function viewQuiz(){
   const t=today(),L=logOf(t),idx=getQuiz(t);
   if(!L.quiz)L.quiz={i:0,right:0,done:false,pick:null};
   const Q=L.quiz;
-  if(Q.done)return `<section class="card res"><h2>Ferdig for i dag</h2><div class="big">${Q.right}<small>/ 3</small></div><p class="lead">${Q.right===3?'Full pott! Bonus på +10 XP er lagt til.':'Nye spørsmål kommer i morgen.'}</p></section>`;
+  if(Q.done)return `<section class="card res"><h2>Ferdig for i dag</h2><div class="big">${Q.right}<small>/ 3</small></div><p class="lead">${Q.right===3?'Full pott! Bonus er lagt til.':'Nye spørsmål kommer i morgen.'}</p></section>`;
   const q=QZ[idx[Q.i]],answered=Q.pick!==null;
   return `<section class="card"><div class="prog" aria-label="Spørsmål ${Q.i+1} av 3">${[0,1,2].map(i=>`<i class="${i<Q.i?'on':(i===Q.i?'cur':'')}"></i>`).join('')}</div>
   <div class="q">${esc(q.q)}</div>
   ${q.o.map((o,i)=>`<button class="opt ${answered?(i===q.a?'right':(i===Q.pick?'wrong':'')):''}" data-a="pick" data-i="${i}" ${answered?'disabled':''}>${esc(o)}</button>`).join('')}
-  ${answered?`<div class="expl"><b>${Q.pick===q.a?'Riktig! +8 XP':'Ikke helt.'}</b> ${esc(q.e)}</div><button class="btn block" data-a="qnext">${Q.i>=2?'Se resultat':'Neste'}</button>`:''}</section>`;
+  ${answered?`<div class="expl"><b>${Q.pick===q.a?'Riktig!':'Ikke helt.'}</b> ${esc(q.e)}</div><button class="btn block" data-a="qnext">${Q.i>=2?'Se resultat':'Neste'}</button>`:''}</section>`;
 }
 function shopItem(kind,it,pv,desc){
   const own=S.owned[kind].includes(it.id),eq=S.eq[kind]===it.id,can=S.coins>=it.price;
@@ -451,17 +466,18 @@ function stageHtml(e){
   return `<div class="stage"><button class="ring ${timer?'':'tap'}" ${timer?'data-a="tstart" aria-label="Start eller pause"':'data-a="rep" data-n="1" aria-label="Tell én"'}>
   <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="fg" id="rfg" cx="60" cy="60" r="54" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
   <div class="c"><div><span id="rtxt"></span><small id="rsub"></small></div></div></button>
-  <div class="row">${timer?`<button class="btn sm" id="tbtn" data-a="tstart">Start</button>`:`<button class="btn ghost sm" data-a="rep" data-n="-1">−1</button><button class="btn sm" data-a="rep" data-n="5">+5</button>`}</div></div>`;
+  <div class="row">${timer?`<button class="btn sm" id="tbtn" data-a="tstart">Start</button>`:`<button class="btn ghost sm" data-a="rep" data-n="-1">−1</button><button class="btn sm" data-a="rep" data-n="5">+5</button><button class="btn sm" data-a="rep" data-n="10">+10</button>`}</div></div>`;
 }
 function openEx(id){
   const e=EX.find(x=>x.id===id);if(!e)return;
   CUR={e,count:0,left:e.t,running:false,done:false,iv:null,end:0};
   const first=!((S.log[today()]||{ex:{}}).ex[e.id]);
+  const vg=!!(S.log[today()]||{}).veg;
   const xp=first?e.xp:Math.round(e.xp*.25);
   openSheet(`<button class="x" data-a="close" aria-label="Lukk">${ico('x',22)}</button>
   <div class="sh-cat"><span style="color:${CATS[e.cat].c}">${CATS[e.cat].n}</span>${dots(e.d)}</div><h2>${esc(e.n)}</h2>
   <ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="tip"><b>Tips:</b> ${esc(e.tip)}</p>
-  ${stageHtml(e)}<div class="rew">${first?`+${xp} XP · +${Math.round(e.xp/5)} mynter`:`Gjort i dag. Ny runde gir +${xp} XP`}</div>
+  ${stageHtml(e)}<div class="rew">${first?`Opptil +${xp} XP · +${Math.round(e.xp/5)} mynter${vg?'':'. Halv score til du har spist frukt eller grønt'}`:`Gjort i dag. Ny runde gir +${xp} XP`}</div>
   <button class="btn block" id="fin" data-a="finish" disabled>Fullfør</button>`,{cc:CATS[e.cat].c,label:e.n,focus:false});
   updStage();
 }
@@ -491,16 +507,17 @@ function finishEx(){
   S.tot.min+=e.kind==='timer'?Math.max(1,Math.round(e.t/60)):Math.max(1,Math.round(e.t/20));
   let bx=0,bc=0,trio=false;const tr=getTrio(t);
   if(!S.trio[t]&&tr.every(id=>L.ex[id])){S.trio[t]=true;S.tot.trio++;bx=30;bc=20;trio=true}
-  const up=gain(xp+bx,coins+bc);const ach=checkAch();
-  closeSheet();showResult({e,xp,coins,bx,bc,trio,st,up,ach,first});
+  const g=gainDay(xp+bx,coins+bc);const ach=checkAch();
+  closeSheet();showResult({e,gx:g.gx,gc:g.gc,held:g.held,bx,bc,trio,st,up:g.up,ach,first});
   render();
 }
 const HEADS=['Bra jobba!','Der satt den!','Ren teknikk!','Målsuger!','Full pupp!'];
 function showResult(r){
   const lv=levelOf(S.xp),sn=streakNow();
   const html=`<div class="res"><h2>${HEADS[Math.floor(Math.random()*HEADS.length)]}</h2>
-  <div class="big">+<span id="cnt" data-v="${r.xp+r.bx}">0</span><small>XP</small></div>
-  <div class="pill">${coin(26)}<span><b>+${r.coins+r.bc} mynter</b>${r.first?'':' · Ny runde gir ingen mynter'}</span></div>
+  <div class="big">+<span id="cnt" data-v="${r.gx}">0</span><small>XP</small></div>
+  <div class="pill">${coin(26)}<span><b>+${r.gc} mynter</b>${r.first?'':' · Ny runde gir ingen mynter'}</span></div>
+  ${r.held?`<div class="pill" style="flex-direction:column;align-items:stretch"><span><b>Halv score</b> · Spis frukt eller grønt for å få ${r.held} XP til.</span><button class="btn sm" data-a="veg" style="margin-top:8px">Jeg har spist frukt eller grønt</button></div>`:''}
   ${r.st?`<div class="pill">${flame(26)}<span><b>Dag ${sn} på rad</b>${r.st.used?' · Streakbeskyttelse ble brukt':''}</span></div>`:''}
   ${r.trio?`<div class="pill">${ico('trofe',26)}<span><b>Dagens trio klar!</b> +${r.bx} XP og +${r.bc} mynter bonus</span></div>`:''}
   ${r.up?`<div class="lvl"><div style="font-size:13px;font-weight:700;letter-spacing:.08em">NIVÅ OPP</div><h3>Nivå ${r.up} · ${titleOf(r.up)}</h3><div style="margin-top:8px">${jersey(S.eq.kit,S.num,72)}</div><div style="font-size:14px;margin-top:6px">+30 mynter i nivåbonus</div></div>`:''}
@@ -515,15 +532,15 @@ function showResult(r){
 function qpick(i){
   const t=today(),L=logOf(t),Q=L.quiz,idx=getQuiz(t),q=QZ[idx[Q.i]];if(!Q||Q.pick!==null)return;
   Q.pick=i;
-  if(i===q.a){Q.right++;S.tot.quiz++;const up=gain(8,2);sound('win');toast('+8 XP');if(up)levelToast(up)}else sound('wrong');
+  if(i===q.a){Q.right++;S.tot.quiz++;const g8=gainDay(8,2),up=g8.up;sound('win');toast('+'+g8.gx+' XP');if(up)levelToast(up)}else sound('wrong');
   render();
 }
 function qnext(){
   const t=today(),L=logOf(t),Q=L.quiz;
   if(Q.i>=2){Q.done=true;let ach=[],bx=0;const st=touchStreak();
-    if(Q.right===3){bx=10;gain(10,0)}
+    if(Q.right===3){bx=gainDay(10,0).gx}
     ach=checkAch();render();burst(S.eq.fx);sound('level');
-    openSheet(`<div class="res"><h2>Quiz ferdig</h2><div class="big">${Q.right}<small>/ 3</small></div>${bx?`<div class="pill">${ico('trofe',26)}<span><b>Full pott!</b> +10 XP</span></div>`:''}${st?`<div class="pill">${flame(26)}<span><b>Dag ${streakNow()} på rad</b></span></div>`:''}${ach.map(a=>`<div class="pill">${ico('trofe',26)}<span><b>Nytt merke: ${esc(a.n)}</b> +15 mynter</span></div>`).join('')}<button class="btn block" data-a="close">Fortsett</button></div>`,{center:true,focus:false});
+    openSheet(`<div class="res"><h2>Quiz ferdig</h2><div class="big">${Q.right}<small>/ 3</small></div>${bx?`<div class="pill">${ico('trofe',26)}<span><b>Full pott!</b> +${bx} XP</span></div>`:''}${st?`<div class="pill">${flame(26)}<span><b>Dag ${streakNow()} på rad</b></span></div>`:''}${ach.map(a=>`<div class="pill">${ico('trofe',26)}<span><b>Nytt merke: ${esc(a.n)}</b> +15 mynter</span></div>`).join('')}<button class="btn block" data-a="close">Fortsett</button></div>`,{center:true,focus:false});
   }else{Q.i++;Q.pick=null;render()}
 }
 function levelToast(n){toast(`Nivå opp! Nivå ${n} · ${titleOf(n)}`)}
@@ -604,6 +621,7 @@ const A={
   claim:()=>claim(),
   settings:()=>settings(),
   savesettings:()=>{readNames();S.sound=$('#in-snd').checked;closeSheet();render()},
+  veg:()=>{closeSheet();eatVeg()},
   start:()=>{readNames();S.onboarded=true;closeSheet();render();sound('win')},
   reset:t=>{if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=DEF();closeSheet();render();welcome()}else{t.dataset.sure='1';t.textContent='Trykk igjen for å slette alt'}}
 };
