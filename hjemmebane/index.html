@@ -375,6 +375,9 @@ const coin=(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hid
 const dots=d=>`<span class="dots" title="Vanskelighet ${d} av 3" aria-label="Vanskelighet ${d} av 3">${'<i class="on"></i>'.repeat(d)}${'<i></i>'.repeat(3-d)}</span>`;
 const goalTxt=e=>e.kind==='timer'?`${e.t} sek`:(e.id==='d1'?`${e.t} runder`:`${e.t} ganger`);
 
+/* Hele historikken ligger i denne uka: ukas XP er da lik totalen (tar med poeng fra før ligaen kom) */
+try{const cw=weekKey(today()),ks=Object.keys(S.log);if(S.xp>0&&ks.length&&ks.every(k=>k>=cw))S.wxp[cw]=S.xp}catch(e){}
+
 /* ---------- Visning ---------- */
 const TABS=[['hjem','I dag'],['ovelser','Øvelser'],['liga','Liga'],['quiz','Quiz'],['butikk','Butikk'],['trofe','Trofeer']];
 function renderTabs(){$('#tabs').innerHTML='<div class="in">'+TABS.map(([id,n])=>`<button class="tab" data-a="tab" data-t="${id}" ${S.tab===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg>${n}</button>`).join('')+'</div>'}
@@ -696,7 +699,12 @@ function settings(){
   <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input id="in-snd" type="checkbox" style="width:24px;height:24px;min-height:0" ${S.sound?'checked':''}> Lyd på</label>
   <button class="btn block" data-a="savesettings">Lagre</button>
   <p class="lead" style="margin-top:18px">Fremgangen lagres i denne nettleseren på denne enheten.</p>
-  <button class="btn ghost block" style="margin-top:10px" data-a="reset" id="rst">Nullstill alt</button>`,{label:'Innstillinger'});
+  <h3 style="font-size:26px;margin:22px 0 6px">Sikkerhetskopi</h3>
+  <p class="lead" style="margin:0 0 10px">Poengene lagres bare i denne nettleseren. Kopier sikkerhetskopien av og til, så kan du gjenopprette alt om nettleseren sletter dem. Det hjelper også å legge appen på hjemskjermen.</p>
+  <button class="btn ghost block" data-a="bkcopy">Kopier sikkerhetskopi</button>
+  <textarea class="code" id="in-bk" aria-label="Sikkerhetskopi" placeholder="Lim inn sikkerhetskopi for å gjenopprette" style="margin-top:10px"></textarea>
+  <button class="btn ghost block" style="margin-top:8px" data-a="bkrestore">Gjenopprett</button><div class="msg" id="bk-msg" aria-live="polite"></div>
+  <button class="btn ghost block" style="margin-top:18px" data-a="reset" id="rst">Nullstill alt</button>`,{label:'Innstillinger'});
 }
 function welcome(){
   openSheet(`<div class="res" style="gap:6px"><h2>Velkommen til Hjemmebane</h2></div>
@@ -758,6 +766,14 @@ const A={
   savesettings:()=>{readNames();S.sound=$('#in-snd').checked;closeSheet();render()},
   veg:()=>{closeSheet();eatVeg()},
   start:()=>{readNames();S.onboarded=true;closeSheet();render();sound('win');if(PENDH){const c=PENDH;PENDH=null;processCode(c)}},
+  bkcopy:async()=>{const d=b64e(JSON.stringify(S));toast(await copyText('HBK1.'+d+'.'+hsh(d+SALT))?'Sikkerhetskopien er kopiert. Lim den inn et trygt sted.':'Kunne ikke kopiere.')},
+  bkrestore:t=>{const m=$('#bk-msg'),fail=x=>{m.className='msg err';m.textContent=x},x=($('#in-bk').value||'').match(/HBK1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)/);
+    if(!x)return fail('Fant ingen sikkerhetskopi.');if(hsh(x[1]+SALT)!==x[2])return fail('Sikkerhetskopien ser ødelagt ut.');
+    let o;try{o=JSON.parse(b64d(x[1]))}catch(e){return fail('Kunne ikke lese sikkerhetskopien.')}
+    if(!o||typeof o.xp!=='number'||typeof o.log!=='object')return fail('Ugyldig sikkerhetskopi.');
+    if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Trykk igjen for å erstatte nåværende fremgang';return}
+    S=Object.assign(DEF(),o);S.owned=Object.assign(DEF().owned,o.owned);S.eq=Object.assign(DEF().eq,o.eq);S.tot=Object.assign(DEF().tot,o.tot);S.onboarded=true;
+    closeSheet();render();toast('Fremgangen er gjenopprettet')},
   lsort:t=>{S.ligaSort=t.dataset.k;render()},
   addfriend:()=>{const el=$('#in-code'),m=$('#lig-msg'),p=parseCode(el.value);const fail=x=>{m.className='msg err';m.textContent=x};
     if(p.err)return fail(p.err);const e=addFriend(p);if(e)return fail(e);sound('win');toast(`${p.name} er med i ligaen`);render()},
@@ -775,6 +791,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#overlay').firstChild)closeSheet()});
 addEventListener('resize',()=>{if(P.length)fit()});
 
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 addEventListener('hashchange',handleHash);
 render();
 if(!S.onboarded){welcome();handleHash()}
