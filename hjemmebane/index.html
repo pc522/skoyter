@@ -169,6 +169,21 @@ h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em;m
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:80;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;max-width:calc(100% - 32px);text-align:center;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 #toast.show{transform:translate(-50%,0)}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-width:0;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--pitch);color:var(--chalk);border-color:var(--pitch)}
+.lrow{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px 8px 10px;min-height:68px}
+.lrow.me{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 16%,var(--card))}
+.lrow.off{opacity:.7}
+.rk{font-family:var(--disp);font-weight:900;font-size:32px;width:28px;text-align:center;line-height:1}
+.rk.r1{color:#C99A00}.rk.r2{color:#8A949B}.rk.r3{color:#B0703A}
+.lrow .kt{flex:none;width:44px;height:44px}
+.lm{flex:1;min-width:0}.lm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.lm small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.lv{font-family:var(--disp);font-weight:900;font-size:32px;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
+.lv small{display:block;font-family:var(--body);font-size:11px;font-weight:700;color:var(--mute)}
+.rm{background:none;border:0;color:var(--mute);width:40px;height:44px;flex:none}
+textarea.code{width:100%;min-height:84px;font:inherit;font-size:15px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.msg{font-weight:700;font-size:14px;margin:8px 0 0;min-height:1.2em}.msg.err{color:var(--red)}.msg.ok{color:var(--good)}
 .ic-s{width:22px;height:22px;display:block}
 </style>
 
@@ -278,6 +293,9 @@ const ACH=[
  {id:'quiz50',n:'Taktikkprofessor',d:'50 riktige quizsvar.',p:s=>[s.tot.quiz,50]},
  {id:'veg7',n:'Vitamin-vinner',d:'Spis frukt eller grønt 7 dager.',p:s=>[s.tot.veg||0,7]},
  {id:'veg21',n:'Grønn maskin',d:'Spis frukt eller grønt 21 dager.',p:s=>[s.tot.veg||0,21]},
+ {id:'lig1',n:'Ligavinner',d:'Vinn en ukeliga mot venner.',p:s=>[s.leagueWins||0,1]},
+ {id:'lig3',n:'Ligakonge',d:'Vinn ukeligaen 3 ganger.',p:s=>[s.leagueWins||0,3]},
+ {id:'venn3',n:'Flokken',d:'Ha 3 venner i ligaen.',p:s=>[Object.keys(s.friends||{}).length,3]},
  {id:'min60',n:'En hel time',d:'60 minutter trening totalt.',p:s=>[s.tot.min,60]},
  {id:'week',n:'Ukens vinner',d:'Vinn en ukekamp.',p:s=>[s.trophies,1]},
  {id:'shop',n:'Første kjøp',d:'Kjøp noe i butikken.',p:s=>[s.tot.shop,1]}
@@ -287,7 +305,7 @@ const ACH=[
 const DEF=()=>({v:1,name:'Christian',num:10,onboarded:false,xp:0,coins:0,tab:'hjem',
  owned:{kit:['hjem'],fx:['konfetti'],st:['gress']},eq:{kit:'hjem',fx:'konfetti',st:'gress'},
  freeze:0,streak:0,last:null,best:0,log:{},tot:{ex:0,min:0,quiz:0,trio:0,hard:0,cats:{},shop:0},
- ach:{},weeks:{},trophies:0,trio:{},sound:true});
+ ach:{},weeks:{},trophies:0,trio:{},sound:true,pid:Math.random().toString(36).slice(2,10),friends:{},wxp:{},settled:null,leagueWins:0,ligaSort:'x',hist:[]});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(DEF(),o);S.owned=Object.assign(DEF().owned,o.owned);S.eq=Object.assign(DEF().eq,o.eq);S.tot=Object.assign(DEF().tot,o.tot)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -316,7 +334,7 @@ function getTrio(k){
   return [pick(pool(['kontroll','dribling'])),pick(pool(['pasning','triks'])),pick(pool(['form']))].map(e=>e.id);
 }
 function getQuiz(k){const r=rng(k+'quiz'),idx=QZ.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,3)}
-function gain(xp,coins){const before=levelOf(S.xp);S.xp+=xp;S.coins+=coins;const after=levelOf(S.xp);let up=null;if(after>before){S.coins+=30*(after-before);up=after}return up}
+function gain(xp,coins){const before=levelOf(S.xp);S.xp+=xp;const wk=weekKey(today());S.wxp[wk]=(S.wxp[wk]||0)+xp;S.coins+=coins;const after=levelOf(S.xp);let up=null;if(after>before){S.coins+=30*(after-before);up=after}return up}
 function checkAch(){const out=[];for(const a of ACH){if(S.ach[a.id])continue;const [c,m]=a.p(S);if(c>=m){S.ach[a.id]=today();S.coins+=15;out.push(a)}}return out}
 const weekDays=k=>{const d=parse(k);const off=(d.getDay()+6)%7;const mon=addDays(k,-off);return Array.from({length:7},(_,i)=>addDays(mon,i))};
 const weekKey=k=>weekDays(k)[0];
@@ -343,6 +361,7 @@ const IC={
  hjem:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
  ovelser:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',
  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01"/>',
+ liga:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
  butikk:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
  trofe:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
@@ -357,7 +376,7 @@ const dots=d=>`<span class="dots" title="Vanskelighet ${d} av 3" aria-label="Van
 const goalTxt=e=>e.kind==='timer'?`${e.t} sek`:(e.id==='d1'?`${e.t} runder`:`${e.t} ganger`);
 
 /* ---------- Visning ---------- */
-const TABS=[['hjem','I dag'],['ovelser','Øvelser'],['quiz','Quiz'],['butikk','Butikk'],['trofe','Trofeer']];
+const TABS=[['hjem','I dag'],['ovelser','Øvelser'],['liga','Liga'],['quiz','Quiz'],['butikk','Butikk'],['trofe','Trofeer']];
 function renderTabs(){$('#tabs').innerHTML='<div class="in">'+TABS.map(([id,n])=>`<button class="tab" data-a="tab" data-t="${id}" ${S.tab===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg>${n}</button>`).join('')+'</div>'}
 function renderHero(){
   const lv=levelOf(S.xp),a=xpAt(lv),b=xpAt(lv+1),pct=Math.round((S.xp-a)/(b-a)*100);
@@ -404,6 +423,7 @@ function viewHjem(){
   <p class="lead">Fullfør alle tre: +30 XP og 20 mynter ekstra.</p>
   <div class="list" style="margin-top:12px">${trio.map(id=>exCard(EX.find(e=>e.id===id))).join('')}</div></section>
   ${matchCard()}
+  ${ligaTeaser()}
   <section class="card"><div class="sec-h"><h2>Fotball-IQ</h2><span>${ql&&ql.done?'Ferdig i dag':'3 spørsmål'}</span></div>
   <p class="lead">${ql&&ql.done?`Du hadde ${ql.right} av 3 riktige. Nye spørsmål i morgen.`:'Raske spørsmål om regler og spillforståelse. Hvert riktige svar gir XP.'}</p>
   ${ql&&ql.done?'':`<button class="btn block" style="margin-top:12px" data-a="tab" data-t="quiz">Ta quizen</button>`}</section>`;
@@ -452,9 +472,124 @@ function viewTrofe(){
 }
 function render(keepScroll){
   renderHero();renderTabs();
-  const v={hjem:viewHjem,ovelser:viewOvelser,quiz:viewQuiz,butikk:viewButikk,trofe:viewTrofe}[S.tab]||viewHjem;
+  const v={hjem:viewHjem,ovelser:viewOvelser,liga:viewLiga,quiz:viewQuiz,butikk:viewButikk,trofe:viewTrofe}[S.tab]||viewHjem;
   $('#view').innerHTML=v();save();
 }
+
+
+/* ---------- Liga ---------- */
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const SALT='hjemmebane-liga-1';
+function myStats(wk){const days=weekDays(wk);return{x:S.wxp[wk]||0,d:days.filter(dayActive).length,g:days.filter(k=>S.log[k]&&S.log[k].veg).length,s:streakNow(),l:levelOf(S.xp),e:days.reduce((a,k)=>a+(S.log[k]?Object.keys(S.log[k].ex).length:0),0)}}
+function makeCode(wk){const m=myStats(wk);const d=b64e(JSON.stringify([1,S.pid,S.name,S.num,S.eq.kit,wk,m.x,m.d,m.g,m.s,m.l,m.e,Date.now()/6e4|0]));return 'HB1.'+d+'.'+hsh(d+SALT)}
+function parseCode(txt){
+  const m=String(txt).match(/HB1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)/);if(!m)return{err:'Fant ingen vennekode. Lim inn hele koden.'};
+  if(hsh(m[1]+SALT)!==m[2])return{err:'Koden ser ødelagt ut. Kopier den på nytt.'};
+  let a;try{a=JSON.parse(b64d(m[1]))}catch(e){return{err:'Koden kunne ikke leses.'}}
+  if(!Array.isArray(a)||a[0]!==1||a.length<13)return{err:'Ukjent kodeformat.'};
+  const [,pid,name,num,kit,wk,x,d,g,s,l,e,t]=a;
+  if(typeof pid!=='string'||pid.length>12||!/^\d{4}-\d{2}-\d{2}$/.test(wk))return{err:'Koden er ugyldig.'};
+  const cur=weekKey(today()),prev=addDays(cur,-7);
+  if(wk!==cur&&wk!==prev)return{err:'Koden er fra en gammel uke. Be vennen din sende en ny.'};
+  const n=(v,mx)=>Math.max(0,Math.min(mx,Math.round(+v||0)));
+  return{pid,name:String(name).trim().slice(0,16)||'Spiller',num:Math.max(1,n(num,99)),kit:KITS.some(k=>k.id===kit)?kit:'hjem',wk,x:n(x,4000),d:n(d,7),g:n(g,7),s:n(s,999),l:Math.max(1,n(l,30)),e:n(e,300),t:n(t,1e9)};
+}
+function addFriend(p){
+  if(p.pid===S.pid)return 'Det er din egen kode.';
+  const isNew=!S.friends[p.pid];if(isNew&&Object.keys(S.friends).length>=12)return 'Ligaen er full (maks 12 venner).';
+  const f=S.friends[p.pid]||(S.friends[p.pid]={snaps:{}});
+  f.name=p.name;f.num=p.num;f.kit=p.kit;
+  const old=f.snaps[p.wk];if(!old||p.t>=old.t)f.snaps[p.wk]={x:p.x,d:p.d,g:p.g,s:p.s,l:p.l,e:p.e,t:p.t};
+  Object.keys(f.snaps).sort().slice(0,-3).forEach(k=>delete f.snaps[k]);
+  return null;
+}
+let PENDH=null,PEND=null;
+function processCode(code){
+  const p=parseCode(code);if(p.err){toast(p.err);return}
+  if(p.pid===S.pid){toast('Det er din egen kode.');return}
+  PEND=p;
+  openSheet(`<div class="res"><h2>Ny utfordrer</h2><div>${jersey(p.kit,p.num,88)}</div><b style="font-size:22px">${esc(p.name)}</b><p class="lead" style="margin:0">Nivå ${p.l} · ${titleOf(p.l)} · ${p.x} XP denne uken</p>
+  <button class="btn block" data-a="confirmadd">Legg til i ligaen</button><button class="btn ghost block" data-a="close">Avbryt</button></div>`,{center:true,focus:false,label:'Ny utfordrer'});
+}
+function handleHash(){
+  const m=location.hash.match(/v=(HB1\.[A-Za-z0-9_.-]+)/);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(!S.onboarded||$('#overlay').firstChild){PENDH=m[1];return}
+  processCode(m[1]);
+}
+const ageTxt=t=>{if(!t)return '';const m=Math.max(0,(Date.now()/6e4|0)-t);return m<60?`${m} min siden`:(m<1440?`${Math.floor(m/60)} t siden`:`${Math.floor(m/1440)} d siden`)};
+function standings(key){
+  key=key||'x';const cur=weekKey(today());
+  const me=Object.assign(myStats(cur),{me:true,name:S.name,num:S.num,kit:S.eq.kit,has:true});
+  const fr=Object.entries(S.friends).map(([id,f])=>{const sn=f.snaps[cur];
+    return sn?Object.assign({id,name:f.name,num:f.num,kit:f.kit,has:true},sn):{id,name:f.name,num:f.num,kit:f.kit,has:false,x:0,d:0,g:0,s:0,l:(Object.values(f.snaps).pop()||{}).l||1,e:0,t:0}});
+  const rows=[me].concat(fr).sort((a,b)=>(b.has-a.has)||(b[key]-a[key])||(b.x-a.x)||(a.me?-1:1));
+  return{rows,rank:rows.indexOf(me)+1,me};
+}
+function ligaMsg(){
+  const st=standings('x'),r=st.rows,me=st.me;
+  if(r.length<2)return 'Legg til en venn for å starte ligaen.';
+  if(r.every(x=>!x.x))return 'Ingen har scoret ennå. Første øvelse tar ledelsen.';
+  if(st.rank===1){const nx=r[1];return me.x===nx.x?`Likt med ${esc(nx.name)}. Én øvelse til avgjør.`:`Du leder med ${me.x-nx.x} XP ned til ${esc(nx.name)}.`}
+  const ah=r[st.rank-2],gap=ah.x-me.x,tr=getTrio(today()).reduce((a,id)=>a+EX.find(e=>e.id===id).xp,0)+30;
+  return `Du er ${gap} XP bak ${esc(ah.name)}. Dagens trio gir omtrent ${tr} XP med full score.`;
+}
+function ligaTeaser(){
+  const n=Object.keys(S.friends).length;
+  if(!n)return `<section class="card"><div class="sec-h"><h2>Ukens liga</h2></div><p class="lead">Slå vennene dine. Del koden din, så får dere en felles tabell som nullstilles hver mandag.</p><button class="btn block" style="margin-top:12px" data-a="tab" data-t="liga">Inviter venner</button></section>`;
+  const st=standings('x');
+  return `<section class="card"><div class="sec-h"><h2>Ukens liga</h2><span>Plass ${st.rank} av ${st.rows.length}</span></div><p class="lead">${ligaMsg()}</p><button class="btn ghost block" style="margin-top:12px" data-a="tab" data-t="liga">Se tabellen</button></section>`;
+}
+const LSORT=[['x','XP','XP'],['d','Dager','dager'],['g','Grønt','dager'],['s','Streak','på rad']];
+function viewLiga(){
+  const key=S.ligaSort||'x',lab=LSORT.find(x=>x[0]===key),st=standings(key),cur=weekKey(today()),prev=addDays(cur,-7);
+  const mon=today()<addDays(cur,1)&&S.settled!==prev&&(S.wxp[prev]||0)>0;
+  const rows=st.rows.map((r,i)=>`<div class="lrow ${r.me?'me':''} ${r.has?'':'off'}"><div class="rk ${i<3&&r.has?'r'+(i+1):''}">${i+1}</div><div class="kt">${jersey(r.kit,r.num,44)}</div>
+   <div class="lm"><b>${esc(r.name)}${r.me?' (deg)':''}</b><small>${r.has?`${titleOf(r.l)} · ${r.d}/7 dager · ${r.g} grønt`:'Venter på ny kode'}</small>${r.me||!r.t?'':`<small>Kode ${ageTxt(r.t)}</small>`}</div>
+   <div class="lv">${r.has?r[key]:'–'}<small>${lab[2]}</small></div>${r.me?'<span style="width:40px"></span>':`<button class="rm" data-a="rmfriend" data-id="${esc(r.id)}" aria-label="Fjern ${esc(r.name)}">${ico('x',18)}</button>`}</div>`).join('');
+  const hist=(S.hist||[]).slice(-5).reverse();
+  return `<section><div class="sec-h"><h2>Ukens liga</h2><span>Nullstilles mandag</span></div>
+  <p class="lead">${ligaMsg()}</p>
+  <div class="seg" style="margin:12px 0" role="group" aria-label="Sorter tabellen">${LSORT.map(x=>`<button data-a="lsort" data-k="${x[0]}" aria-pressed="${x[0]===key}">${x[1]}</button>`).join('')}</div>
+  <div class="list">${rows}</div>
+  ${st.rows.length<2?'':`<p class="lead">Tabellen oppdateres når vennene deler en ny kode.</p>`}</section>
+  <section class="card"><div class="sec-h"><h2>Del koden din</h2></div>
+  <p class="lead">Send lenken til venner. De åpner den, og du havner i tabellen deres. Del en ny lenke når du vil oppdatere poengene dine.</p>
+  <div class="row" style="margin-top:12px;justify-content:stretch"><button class="btn block" data-a="sharecode">Del lenke</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="copycode">Kopier kode</button>${mon?`<button class="btn ghost sm" data-a="copyprev">Sluttkode forrige uke</button>`:''}</div>
+  ${mon?`<p class="lead">Det er mandag. Del sluttkoden fra forrige uke, så blir du med i oppgjøret som kommer i morgen.</p>`:''}</section>
+  <section class="card"><div class="sec-h"><h2>Legg til venn</h2></div>
+  <p class="lead">Lim inn koden eller hele meldingen du har fått.</p>
+  <textarea class="code" id="in-code" aria-label="Vennekode" placeholder="HB1...." style="margin-top:10px"></textarea>
+  <div class="msg" id="lig-msg" aria-live="polite"></div>
+  <button class="btn block" style="margin-top:8px" data-a="addfriend">Legg til</button></section>
+  <section class="card"><div class="sec-h"><h2>Ligahistorikk</h2><span>${S.leagueWins||0} seiere</span></div>
+  ${hist.length?`<div class="list" style="margin-top:10px">${hist.map(h=>`<div class="pill" style="justify-content:space-between"><span>Uke fra ${h.wk.slice(8)}.${h.wk.slice(5,7)}.</span><b>Plass ${h.rank} av ${h.tot} · ${h.x} XP</b></div>`).join('')}</div>`:`<p class="lead">Første oppgjør kommer tirsdag etter at du har spilt en uke med minst én venn. Plass 1 gir 100 mynter, plass 2 gir 50 og plass 3 gir 30.</p>`}</section>`;
+}
+function settle(){
+  const cur=weekKey(today()),prev=addDays(cur,-7);
+  if(S.settled===prev||today()<addDays(cur,1))return null;
+  S.settled=prev;
+  const others=Object.values(S.friends).map(f=>f.snaps[prev]).filter(Boolean),mx=S.wxp[prev]||0;
+  if(!others.length||!mx)return null;
+  const rank=1+others.filter(o=>o.x>mx).length,tot=others.length+1,c=[100,50,30][rank-1]||15;
+  S.coins+=c;if(rank===1)S.leagueWins=(S.leagueWins||0)+1;
+  S.hist=(S.hist||[]).concat({wk:prev,rank,tot,x:mx}).slice(-8);
+  const a=checkAch();save();
+  return{rank,tot,c,x:mx,a};
+}
+function showLeagueResult(r){
+  openSheet(`<div class="res"><h2>${r.rank===1?'Du vant ligaen!':'Ligaen er avgjort'}</h2><div class="big">${r.rank}<small>. plass av ${r.tot}</small></div>
+  <div class="pill">${coin(26)}<span><b>+${r.c} mynter</b> for uka med ${r.x} XP</span></div>
+  ${r.rank===1?`<div class="pill">${ico('trofe',26)}<span><b>Ligaseier!</b> Tilbake til null, og en ny uke har begynt.</span></div>`:`<div class="pill"><span>Ny uke, nye sjanser. Tabellen er nullstilt.</span></div>`}
+  ${(r.a||[]).map(a=>`<div class="pill">${ico('trofe',26)}<span><b>Nytt merke: ${esc(a.n)}</b> +15 mynter</span></div>`).join('')}
+  <button class="btn block" data-a="close">Fortsett</button></div>`,{center:true,focus:false,label:'Ligaresultat'});
+  burst(r.rank===1?S.eq.fx:'konfetti');sound(r.rank===1?'level':'win');
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();return ok}}
+const baseUrl=()=>location.origin&&location.origin!=='null'?location.origin+location.pathname:location.href.split('#')[0];
 
 /* ---------- Ark og modaler ---------- */
 let CUR=null;
@@ -607,7 +742,7 @@ function burst(type){
 const A={
   tab:t=>{S.tab=t.dataset.t;render();scrollTo(0,0)},
   open:t=>openEx(t.dataset.id),
-  close:()=>closeSheet(),
+  close:()=>{closeSheet();if(PENDH&&S.onboarded){const c=PENDH;PENDH=null;processCode(c)}},
   backdrop:(t,e)=>{if(e.target===t)closeSheet()},
   tstart:()=>tstart(),
   rep:t=>rep(+t.dataset.n),
@@ -622,15 +757,28 @@ const A={
   settings:()=>settings(),
   savesettings:()=>{readNames();S.sound=$('#in-snd').checked;closeSheet();render()},
   veg:()=>{closeSheet();eatVeg()},
-  start:()=>{readNames();S.onboarded=true;closeSheet();render();sound('win')},
+  start:()=>{readNames();S.onboarded=true;closeSheet();render();sound('win');if(PENDH){const c=PENDH;PENDH=null;processCode(c)}},
+  lsort:t=>{S.ligaSort=t.dataset.k;render()},
+  addfriend:()=>{const el=$('#in-code'),m=$('#lig-msg'),p=parseCode(el.value);const fail=x=>{m.className='msg err';m.textContent=x};
+    if(p.err)return fail(p.err);const e=addFriend(p);if(e)return fail(e);sound('win');toast(`${p.name} er med i ligaen`);render()},
+  confirmadd:()=>{if(!PEND)return;const e=addFriend(PEND),n=PEND.name;PEND=null;closeSheet();if(e){toast(e);return}
+    const a=checkAch();S.tab='liga';render();scrollTo(0,0);sound('win');toast(`${n} er med i ligaen. Del koden din tilbake.`);a.forEach((x,i)=>setTimeout(()=>toast('Nytt merke: '+x.n),2600+i*2500))},
+  rmfriend:t=>{const f=S.friends[t.dataset.id];if(f){delete S.friends[t.dataset.id];toast(`${f.name} er fjernet`);render()}},
+  copycode:async()=>{toast(await copyText(makeCode(weekKey(today())))?'Koden er kopiert':'Kunne ikke kopiere. Prøv Del lenke.')},
+  copyprev:async()=>{toast(await copyText(makeCode(addDays(weekKey(today()),-7)))?'Sluttkoden er kopiert':'Kunne ikke kopiere.')},
+  sharecode:async()=>{const url=baseUrl()+'#v='+makeCode(weekKey(today())),text=`${S.name} utfordrer deg i Hjemmebane! Åpne lenken og se om du slår meg denne uken.`;
+    try{if(navigator.share){await navigator.share({title:'Hjemmebane',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+    toast(await copyText(text+' '+url)?'Lenken er kopiert. Lim den inn i en melding.':'Kunne ikke dele. Bruk Kopier kode.')},
   reset:t=>{if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=DEF();closeSheet();render();welcome()}else{t.dataset.sure='1';t.textContent='Trykk igjen for å slette alt'}}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f)f(t,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#overlay').firstChild)closeSheet()});
 addEventListener('resize',()=>{if(P.length)fit()});
 
+addEventListener('hashchange',handleHash);
 render();
-if(!S.onboarded)welcome();
+if(!S.onboarded){welcome();handleHash()}
+else{const r=settle();if(r){render();showLeagueResult(r)}handleHash()}
 })();
 </script>
 </body>
