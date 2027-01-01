@@ -123,9 +123,8 @@ const LAB={publikum:'Publikum',usikker:'Usikkert – sjekk kalender',prep:'Prepa
 const BANER=[
  {id:'bip',name:'BIP kunstis',loc:'Bærum idrettspark, Rud',
   src:[['Bærum idrettspark på Facebook','https://www.facebook.com/p/B%C3%A6rum-Idrettspark-100038804157127/']],
-  note:'Fra BIPs Facebook-side, innlegget «BIP Kunstis publikumstider juleferien 2026» (21.12.–3.1.), sjekket 31. des. (ingen nyere innlegg). Tidene gjelder 31. des.–3. jan. BIP oppgir bare publikumstidene. Ispreparering (ca. 30 min) underveis: 2.1. kl. 11.00, 15.00 og 18.00 og 3.1. kl. 11.00 og 15.00. Kiosken er åpen kl. 11.30–14.00 lørdag 2.1. og søndag 3.1.',
-  def:`31.12 09:30-22:30 publikum
-1.1 09:30-22:30 publikum
+  note:'Fra BIPs Facebook-side, innlegget «BIP Kunstis publikumstider juleferien 2026» (21.12.–3.1.), sjekket 1. jan. (ingen nyere innlegg, så BIP-tidene er ikke oppdatert utover dette). Tidene gjelder 1.–3. jan.; 4.–7. jan. er ikke publisert. BIP oppgir bare publikumstidene. Ispreparering (ca. 30 min) underveis: 2.1. kl. 11.00, 15.00 og 18.00 og 3.1. kl. 11.00 og 15.00. Kiosken er åpen kl. 11.30–14.00 lørdag 2.1. og søndag 3.1.',
+  def:`1.1 09:30-22:30 publikum
 2.1 09:30-20:00 publikum
 3.1 09:30-18:00 publikum
 3.1 20:30-22:00 publikum`},
@@ -446,9 +445,32 @@ fre 22:15-23:00 stengt
 4.12 22:15-23:00 stengt`},
  {id:'ullern',name:'Ullern kunstis',loc:'Ullern idrettspark, Myntfunnveien 3',
   src:[['Ullern Bandy kalender','https://bandy.ullern.no/profile/calendar?uid=1102829918']],
-  note:'Fra Ullern Bandys kalender, lest 31. des. Gjelder 31. des.: ispreparering 09:00–10:30 og publikum 10:30–16:00. Kalenderen er publisert til 31. des.; 1.–3. jan. er ikke lagt ut ennå.',
-  def:`31.12 09:00-10:30 prep
-31.12 10:30-16:00 publikum`}
+  note:'Fra Ullern Bandys kalender, lest 1. jan. Gjelder 1.–7. jan. Publikum: 1. jan. 10:30–16:00, 2. og 3. jan. 10:00–14:00, 4. og 6. jan. 10:30–16:00, 7. jan. 10:30–15:00. Tirsdag 5. jan. er banen stengt for isvedlikehold 08:00–15:00 og ingen publikumstid. Overlappende samtidige treninger (mindre baner) er slått sammen til «opptatt».',
+  def:`1.1 09:00-10:30 prep
+1.1 10:30-16:00 publikum
+2.1 10:00-14:00 publikum
+3.1 10:00-14:00 publikum
+3.1 14:00-16:00 prep
+3.1 16:00-17:45 org
+3.1 18:30-20:00 prep
+3.1 20:00-21:30 org
+4.1 10:30-16:00 publikum
+4.1 16:00-17:00 prep
+4.1 17:00-22:00 org
+5.1 08:00-15:00 stengt
+5.1 15:00-16:30 org
+5.1 16:30-17:30 prep
+5.1 17:30-19:00 org
+5.1 19:00-20:00 prep
+5.1 20:00-22:00 org
+6.1 10:30-16:00 publikum
+6.1 16:00-17:00 prep
+6.1 17:30-21:00 org
+7.1 10:30-15:00 publikum
+7.1 15:00-16:30 org
+7.1 17:30-20:00 org
+7.1 20:00-20:30 prep
+7.1 20:30-22:00 org`}
  ,{id:'hovik',name:'Høvik – Høvikbanen',loc:'Høvik idrettspark, Glassverkveien 116',
   src:[['Høvik IF kalender (EasyPlay)','https://www.easyplay.no/clubs/Hovikif/view-only?stadium=H%C3%B8vik_kunstis&stadiums=H%C3%B8vik_kunstis&view=list'],['Høvik IF','https://www.hovikif.no/']],
   note:'Høvik IF har lagt ut tider i EasyPlay fra 1. des. (ingen tider 21.–30. nov.). 1.–3. des. er det bare organisert bandy kl. 17–22, ingen publikumstid. Fredag 4. des. kl. 17–18 står «Åpen trening» (usikkert om den er åpen for publikum). Publikum er satt opp lørdag 5. des. kl. 11–20 og søndag 6. des. kl. 11–19 (utenfor perioden som vises nå).',
@@ -488,7 +510,7 @@ const isGood=x=>isPub(x)||x.type==='skole';
 let jsDay=(new Date().getDay()+6)%7;
 let sel=jsDay,wk=0;
 // Ukedagslinjene i appen gjelder disse datoene (oppdateres hver mandag). Linjer som starter med dato (f.eks. «26.11 10:00-13:00 publikum») gjelder bare den datoen.
-const DATA_FROM='2026-12-31',DATA_TO='2027-01-03';
+const DATA_FROM='2027-01-01',DATA_TO='2027-01-07';
 const dateFor=i=>{const dt=new Date();dt.setHours(12,0,0,0);dt.setDate(dt.getDate()+((i-jsDay+7)%7)+wk*7);return dt};
 const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
 const dkey=dt=>dt.getDate()+'.'+(dt.getMonth()+1);
@@ -537,7 +559,7 @@ function freeBar(S,E){
 }
 
 // Når tidene sist ble hentet. MAC_OPPDATERT (BIP og Ullern) settes av Mac mini-oppgaven sammen med DATA_FROM.
-const MAC_OPPDATERT='2026-12-31T07:25:00+01:00';
+const MAC_OPPDATERT='2027-01-01T07:20:00+01:00';
 let EP_OPPDATERT=null;
 const nbTid=x=>{const d=new Date(x);return isNaN(d)?'':d.toLocaleString('nb-NO',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' kl.')};
 const upd=()=>'Sist oppdatert: Stabæk, Øhil og Høvik '+(EP_OPPDATERT?nbTid(EP_OPPDATERT):'ikke hentet (reservetider)')+' · BIP og Ullern '+nbTid(MAC_OPPDATERT)+'.';
